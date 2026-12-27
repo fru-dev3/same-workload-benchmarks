@@ -15,6 +15,7 @@ and /api/ps gives the size of the loaded model. Both peaks go into results/runs/
 """
 import argparse
 import json
+import os
 import platform
 import subprocess
 import threading
@@ -29,7 +30,7 @@ from prompts import build_messages
 from questions import QUESTIONS
 
 HERE = Path(__file__).parent
-OLLAMA = "http://127.0.0.1:11434"
+OLLAMA = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 NUM_CTX = 8192
 NUM_PREDICT = 8192
 CALL_TIMEOUT_S = 1800
