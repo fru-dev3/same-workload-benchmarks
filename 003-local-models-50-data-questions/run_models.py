@@ -40,18 +40,27 @@ BUSY_NAMES = ("ffmpeg", "whisper", "HandBrake")
 
 
 def busy_processes():
-    names = []
-    for p in psutil.process_iter(["name"]):
+    """Heavy jobs that are running now. Jobs paused with SIGSTOP (state T, psutil 'stopped') do not count."""
+    running, paused = [], []
+    for p in psutil.process_iter(["name", "status"]):
         n = p.info["name"] or ""
         if any(b.lower() in n.lower() for b in BUSY_NAMES):
-            names.append(n)
-    return names
+            (paused if p.info["status"] == psutil.STATUS_STOPPED else running).append(n)
+    return running, paused
 
 
 def machine_state():
     vm = psutil.virtual_memory()
+    running, paused = busy_processes()
     return {"load1": round(psutil.getloadavg()[0], 2), "free_share": round(vm.available / vm.total, 3),
-            "busy": busy_processes()}
+            "busy": running, "busy_running_count": len(running), "paused_count": len(paused)}
+
+
+STOP_AT = None  # epoch seconds; set by --stop-at so a booked slot is never overrun
+
+
+def past_stop():
+    return STOP_AT is not None and time.time() >= STOP_AT
 
 
 def wait_until_quiet(max_wait_s=6 * 3600):
@@ -61,10 +70,12 @@ def wait_until_quiet(max_wait_s=6 * 3600):
         st = machine_state()
         if st["load1"] < QUIET_LOAD and st["free_share"] >= QUIET_MIN_FREE and not st["busy"]:
             return st
+        if past_stop():
+            raise SystemExit(f"stop time reached while waiting for a quiet machine: {st}")
         if time.time() - t0 > max_wait_s:
             raise SystemExit(f"machine never got quiet: {st}")
         print(f"waiting for a quiet machine: {st}", flush=True)
-        time.sleep(60)
+        time.sleep(20)
 
 
 class MemorySampler(threading.Thread):
@@ -154,7 +165,7 @@ def ask(model, q, try_no):
             "total_s": round((d.get("total_duration") or 0) / 1e9, 3)}
 
 
-def run_model(model, tries, only):
+def run_model(model, try_list, only):
     out_dir = HERE / "results" / "raw" / safe_name(model)
     out_dir.mkdir(parents=True, exist_ok=True)
     qs = [q for q in QUESTIONS if not only or q["id"] in only]
@@ -168,11 +179,14 @@ def run_model(model, tries, only):
     load_s = round(time.time() - started, 2)
     size, size_vram = loaded_size(model)
     asked = 0
-    for t in range(1, tries + 1):
+    for t in try_list:
         for q in qs:
             f = out_dir / f"{q['id']}_try{t}.json"
             if f.exists():
                 continue
+            if past_stop():
+                print("stop time reached, ending cleanly", flush=True)
+                break
             rep = ask(model, q, t)
             rep["machine_after"] = machine_state()  # replies taken on a busy machine are flagged, not hidden
             f.write_text(json.dumps(rep, indent=1))
@@ -182,7 +196,7 @@ def run_model(model, tries, only):
     sampler.stop()
     sampler.join()
     run = {"model": model, "details": model_details(model), "machine": machine_info(),
-           "settings": {"temperature": 0, "seed": "try number", "num_ctx": NUM_CTX, "num_predict": NUM_PREDICT, "tries": tries},
+           "settings": {"temperature": 0, "seed": "try number", "num_ctx": NUM_CTX, "num_predict": NUM_PREDICT, "tries_this_part": list(try_list)},
            "machine_at_start": quiet, "load_s": load_s, "loaded_size_bytes": size, "loaded_size_vram_bytes": size_vram,
            "peak_ollama_rss_bytes": sampler.peak_ollama_rss, "peak_system_used_bytes": sampler.peak_used,
            "min_available_bytes": sampler.min_available, "replies_asked_this_run": asked,
@@ -203,18 +217,29 @@ def run_model(model, tries, only):
 
 
 def main():
+    global STOP_AT, QUIET_LOAD, wait_until_quiet
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", action="append", required=True)
     ap.add_argument("--tries", type=int, default=3)
     ap.add_argument("--only", help="comma separated question ids, for a quick check")
+    ap.add_argument("--quiet-load", type=float, default=QUIET_LOAD, help="1-minute load a model may start under")
+    ap.add_argument("--stop-at", help="local time YYYY-MM-DDTHH:MM; no new question starts after it")
     ap.add_argument("--no-wait", action="store_true", help="skip the quiet-machine wait (quick checks only)")
     a = ap.parse_args()
     only = set(a.only.split(",")) if a.only else None
-    global wait_until_quiet
     if a.no_wait:
         wait_until_quiet = machine_state  # noqa: F811 - quick checks only, never for published runs
-    for m in a.model:
-        run_model(m, a.tries, only)
+    QUIET_LOAD = a.quiet_load
+    if a.stop_at:
+        STOP_AT = time.mktime(time.strptime(a.stop_at, "%Y-%m-%dT%H:%M"))
+    # try 1 for every model first, then try 2, then try 3: if the slot ends early,
+    # every model still has complete tries instead of some models having none
+    for t in range(1, a.tries + 1):
+        for m in a.model:
+            if past_stop():
+                print("stop time reached, not starting", m, "try", t, flush=True)
+                return
+            run_model(m, [t], only)
 
 
 if __name__ == "__main__":
