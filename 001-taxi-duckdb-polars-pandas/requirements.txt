@@ -1,0 +1,11 @@
+# Exact versions used for the published numbers (Python 3.12.16)
+duckdb==2.0.1
+polars==2.2.0
+pandas==3.1.2
+pyarrow==27.0.0
+numpy==2.5.5
+psutil==7.2.2
+# charts and notebooks only (not used in timed runs)
+matplotlib==3.10.8
+jupyterlab
+ipykernel

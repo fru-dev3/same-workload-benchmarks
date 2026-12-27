@@ -1,0 +1,7 @@
+# Exact versions used for the runs (Python 3.11.15). The [pandas] extra is needed for the vectorized UDF.
+snowflake-snowpark-python[pandas]==1.60.0
+snowflake-connector-python==4.8.1
+pandas==2.3.3
+pyarrow==27.0.0
+# summary and charts only
+matplotlib==3.10.8

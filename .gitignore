@@ -1,0 +1,20 @@
+# data is downloaded, never committed
+**/data/
+*.parquet
+*.duckdb
+*.duckdb.wal
+# local tools and environments
+.venv/
+tools/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+# secrets and connection files never belong here
+.env
+connections.toml
+config.toml
+*.p8
+*.pem
+# Pilot 002 results stay private until the vendor notice is done
+002-snowflake-sql-vs-snowpark/results/
+002-snowflake-sql-vs-snowpark/charts/
