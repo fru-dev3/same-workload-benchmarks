@@ -2,7 +2,7 @@
 
 **Question.** You need one daily revenue table in Snowflake. Should you write it in a SQL worksheet or in Snowpark Python? What does each cost in time, credits, dollars per month and lines of code, and when does the choice matter?
 
-**Status.** Code and method are public. Results are held back until the vendor notice required by Snowflake's terms is done.
+**Status.** Code and method are public. Results are not published here. You can run the test on your own Snowflake account with [REPRODUCE.md](REPRODUCE.md).
 
 ## The job
 
