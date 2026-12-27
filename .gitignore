@@ -15,7 +15,7 @@ connections.toml
 config.toml
 *.p8
 *.pem
-# Pilot 002 results stay private until the vendor notice is done
+# Pilot 002 results are never published here
 002-snowflake-sql-vs-snowpark/results/
 002-snowflake-sql-vs-snowpark/charts/
 .jupyter-settings/
