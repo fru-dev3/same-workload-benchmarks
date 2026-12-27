@@ -142,4 +142,6 @@ def official_table():
     df = pd.read_csv(path)
     cols = [c for c in ["size_label", "engine", "status", "cold_total_s_median", "warm_total_s_median",
                         "peak_mem_gb", "job_lines"] if c in df.columns]
+    if "job_lines" in df.columns:
+        df["job_lines"] = df["job_lines"].astype("Int64")
     return df[cols]
