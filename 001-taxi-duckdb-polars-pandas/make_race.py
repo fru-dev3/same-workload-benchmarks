@@ -17,6 +17,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 LABEL = {"duckdb": "DuckDB", "polars": "Polars", "pandas": "Pandas"}
+SIZE_WORDS = {"1m": "1 month", "3m": "3 months", "6m": "6 months", "1y": "1 year", "3y": "3 years"}
 COLOR = {"duckdb": "#E8B10C", "polars": "#2F6FDE", "pandas": "#7B3FA0"}
 
 
@@ -41,8 +42,11 @@ def main(results, out):
                               "peak_gb": float(stop["peak_footprint_gb"]), "dnf": True,
                               "why": "OUT OF MEMORY" if "memory" in stop["reason"] else "DID NOT FINISH"})
             else:
+                earlier = next((s for s in bp["stops"] if s["engine"] == e), None)
+                where = SIZE_WORDS.get(earlier["size"], earlier["size"]) if earlier else "a smaller size"
                 lanes.append({"engine": e, "name": LABEL[e], "color": COLOR[e], "seconds": 0, "peak_gb": 0,
-                              "dnf": True, "why": "NOT RUN AT THIS SIZE"})
+                              "dnf": True, "skip": True, "why": f"OUT OF MEMORY AT {where.upper()}",
+                              "note": f"stopped at {where}"})
         data[size] = lanes
     labels = {"1m": "1 month, 3.5M trips", "3m": "3 months", "6m": "6 months", "1y": "1 year, 48.7M trips",
               "3y": "3 years, 128M trips"}
@@ -67,7 +71,7 @@ TEMPLATE = """<!doctype html>
  .mem{height:12px;background:#1d212a;border-radius:6px;margin-top:8px;position:relative}
  .memfill{height:100%;width:0;border-radius:6px;background:#8a93a6}
  .ramline{position:absolute;right:0;top:-6px;bottom:-6px;width:3px;background:#C0392B}
- .dnf .bar{background:#C0392B!important} .dnf .flag{opacity:1}
+ .dnf .bar{background:#C0392B!important} .dnf .track{outline:2px solid #C0392B} .dnf .flag{opacity:1}
  .clock{font-size:30px;color:#aab;margin-top:30px;font-variant-numeric:tabular-nums}
  .note{font-size:18px;color:#778;margin-top:40px}
 </style></head><body><div class="wrap">
@@ -99,7 +103,9 @@ function frame(ts){
   if(t0===null)t0=ts;
   const el=ts-t0, real=el/SCREEN*slow; let done=true;
   lanes.forEach((l,i)=>{
-    const d=document.getElementById('lane'+i), f=Math.min(real/Math.max(l.seconds,1e-9),1);
+    const d=document.getElementById('lane'+i);
+    if(l.skip){d.classList.add('dnf');d.querySelector('.t').textContent=l.note;d.querySelector('.m').textContent='';return;}
+    const f=Math.min(real/Math.max(l.seconds,1e-9),1);
     const end=f>=1;
     if(!end)done=false;
     const w=l.dnf?f*Math.min(0.92,l.seconds/slow):f;
@@ -112,7 +118,7 @@ function frame(ts){
   document.getElementById('clock').textContent='elapsed (real time): '+Math.min(real,slow).toFixed(1)+' s';
   if(!done)requestAnimationFrame(frame);
 }
-function start(){t0=null;lanes.forEach((l,i)=>document.getElementById('lane'+i).classList.remove('dnf'));requestAnimationFrame(frame);}
+function start(){t0=null;lanes.forEach((l,i)=>{if(!l.skip)document.getElementById('lane'+i).classList.remove('dnf')});requestAnimationFrame(frame);}
 document.addEventListener('keydown',e=>{if(e.key==='r'||e.key==='R')start();});
 setTimeout(start,800);
 </script></body></html>

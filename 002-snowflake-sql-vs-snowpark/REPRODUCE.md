@@ -1,6 +1,6 @@
 # Reproduce test 002 (Snowflake: SQL worksheet vs Snowpark Python)
 
-Expected cost: **about 1 to 3 Snowflake credits** for SF1 and SF10 at 5 repetitions on an X-Small warehouse (a new 30-day trial account comes with free credits). SF100 adds about 2 more. The runner stops itself at `--budget-credits` (default 4).
+Expected cost: **about 2.5 Snowflake credits** for SF1, SF10 and SF100 at 5 repetitions on an X-Small warehouse (our run: 0.72 credits for SF1 plus SF10, 1.69 for SF100, estimated from warehouse resume cycles). A new 30-day trial account comes with free credits. The runner stops itself at `--budget-credits` (default 4).
 
 The data is `SNOWFLAKE_SAMPLE_DATA`, which every Snowflake account has, so there is nothing to load. It is TPC-H-derived data (see the TPC note in `METHODOLOGY.md`).
 
@@ -27,7 +27,7 @@ Add a named connection to `~/.snowflake/connections.toml` (see the Snowflake doc
 ```bash
 .venv/bin/python bench_snowflake.py --connection <your-connection> --scales TPCH_SF1 --reps 1 --results /tmp/sf-smoke   # about 3 minutes
 .venv/bin/python bench_snowflake.py --connection <your-connection> --scales TPCH_SF1 TPCH_SF10 --reps 5
-.venv/bin/python summarize.py --price-per-credit 3.00
+.venv/bin/python summarize.py --price-per-credit 2.00
 ```
 
 ### What the runner does
@@ -43,7 +43,7 @@ Add a named connection to `~/.snowflake/connections.toml` (see the Snowflake doc
 
 - X-Small uses 1 credit per hour, billed per second with a 60 second minimum each time the warehouse resumes (Snowflake docs, warehouse considerations).
 - `summarize.py` reports a **standalone daily job** cost: run time plus 60 s idle before auto-suspend, at least 60 s, times 30 days.
-- Dollars use `--price-per-credit`. We used $3.00, the on-demand Enterprise price for AWS US East (Ohio) in Snowflake's pricing guide (Standard is $2.00). Your contract price may differ.
+- Dollars use `--price-per-credit`. We used $2.00, the on-demand Standard edition price for AWS US East (Ohio) in Snowflake's pricing guide (https://www.snowflake.com/pricing/pricing-guide/). On Enterprise ($3.00) multiply every dollar figure by 1.5. Your contract price may differ.
 
 ## 4. Snowsight (what the film shows)
 

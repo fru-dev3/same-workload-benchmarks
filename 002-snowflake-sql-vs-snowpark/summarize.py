@@ -150,6 +150,16 @@ def summarize(res, charts, price):
             sc.append(row)
     sc = pd.DataFrame(sc)
     sc.to_csv(res / "scorecard.csv", index=False)
+    md = ["| Scale | Version | Cold wait, median (min to max) | Warm wait | Warehouse busy (warm) | Credits per daily run | $ per month at $%.2f | Lines |" % price,
+          "|---|---|---|---|---|---|---|---|"]
+    for _, r in sc.iterrows():
+        if pd.isna(r.get("cold_client_seconds_median", float("nan"))):
+            md.append(f"| {r['scale']} | {r['label']} | did not finish | | | | | {r['lines_of_code']} |")
+            continue
+        md.append(f"| {r['scale']} | {r['label']} | {r['cold_client_seconds_median']:.1f} s ({r['cold_client_seconds_min']:.1f} to {r['cold_client_seconds_max']:.1f})"
+                  f" | {r.get('warm_client_seconds_median', float('nan')):.1f} s | {r.get('warm_exec_s_median', float('nan')):.1f} s"
+                  f" | {r['standalone_credits_per_run']:.4f} | ${r['standalone_usd_per_month']:.2f} | {r['lines_of_code']} |")
+    (res / "scorecard.md").write_text("\n".join(md) + "\n")
 
     checks = []
     for _, c in df[df.step == "check"].iterrows():
@@ -173,13 +183,20 @@ def summarize(res, charts, price):
 
 
 def make_charts(sc, charts, price):
+    """Light charts in charts/, dark-mode copies in charts/dark/ for dark-mode films."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
+    _draw(sc, charts, price, plt)
+    with plt.style.context("dark_background"):
+        _draw(sc, charts / "dark", price, plt)
+
+
+def _draw(sc, charts, price, plt):
     charts.mkdir(parents=True, exist_ok=True)
     scales = [s for s in ["TPCH_SF1", "TPCH_SF10", "TPCH_SF100"] if s in set(sc.scale)]
-    sub = "X-Small warehouse, result cache off. Median of 5 runs, black lines show min to max."
+    sub = "X-Small warehouse, result cache off. Median of 5 runs, thin lines show min to max."
 
     def bars(metric, fname, title, ylabel, log=False, fmt="{:.1f}", note=None):
         fig, ax = plt.subplots(figsize=(12, 6.75), dpi=160)
@@ -197,7 +214,7 @@ def make_charts(sc, charts, price):
                     b = metric[: -len("_median")]
                     err = [[val - r[b + "_min"]], [r[b + "_max"] - val]]
                 x = j + (i - 1.5) * w
-                ax.bar(x, val, w, color=COLOR[v], yerr=err, capsize=3, label=None if v in seen else LABEL[v])
+                ax.bar(x, val, w, color=COLOR[v], yerr=err, capsize=3, ecolor="#777777", label=None if v in seen else LABEL[v])
                 seen.add(v)
                 ax.text(x, val, fmt.format(val), ha="center", va="bottom", fontsize=8)
         ax.set_xticks(range(len(scales)), [SCALE_LABEL[s] for s in scales])
@@ -238,7 +255,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default=str(HERE / "results"))
     ap.add_argument("--charts", default=str(HERE / "charts"))
-    ap.add_argument("--price-per-credit", type=float, default=3.0)
+    ap.add_argument("--price-per-credit", type=float, default=2.0)
     a = ap.parse_args()
     sc, checks, used = summarize(Path(a.results), Path(a.charts), a.price_per_credit)
     pd.set_option("display.width", 250)

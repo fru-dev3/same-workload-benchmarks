@@ -99,8 +99,9 @@ def race(size="1m", engines=("duckdb", "polars", "pandas")):
     return results
 
 
-def draw(results, title):
+def draw(results, title, dark=True):
     import matplotlib.pyplot as plt
+    plt.style.use("dark_background" if dark else "default")
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.5))
     names = [LABEL[r["engine"]] for r in results]
     colors = [COLOR[r["engine"]] for r in results]
@@ -120,10 +121,12 @@ def draw(results, title):
     plt.show()
 
 
-def official_chart(which="time_cold"):
-    """Show a chart made from the clean benchmark runs (results/ and charts/)."""
+def official_chart(which="time_cold", dark=True):
+    """Show a chart made from the clean benchmark runs (results/ and charts/, dark copies in charts/dark/)."""
     from IPython.display import Image, display
-    path = ROOT / "charts" / f"{which}.png"
+    path = ROOT / "charts" / ("dark" if dark else "") / f"{which}.png"
+    if not path.exists():
+        path = ROOT / "charts" / f"{which}.png"
     if path.exists():
         display(Image(filename=str(path)))
     else:

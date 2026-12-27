@@ -35,11 +35,11 @@ All four write the same table, and the runner checks that their totals match aft
 | Features | generally available features only |
 | Date | 2026-12-26 |
 
-Pricing used for dollars: X-Small uses 1 credit per hour, per-second billing, 60 s minimum per resume (Snowflake docs). Dollars use $3.00 per credit, the on-demand Enterprise price for AWS US East (Ohio) in Snowflake's pricing guide (Standard is $2.00). Your price may differ.
+Pricing used for dollars: X-Small uses 1 credit per hour, per-second billing, 60 s minimum per resume (Snowflake docs). Dollars use $2.00 per credit, the on-demand Standard edition price for AWS US East (Ohio) in Snowflake's pricing guide. On Enterprise ($3.00) multiply by 1.5. Your price may differ.
 
 ## Reproduce
 
-See [REPRODUCE.md](REPRODUCE.md). Expected cost: about 1 to 3 credits for SF1 and SF10.
+See [REPRODUCE.md](REPRODUCE.md). Expected cost: about 2.5 credits for SF1, SF10 and SF100.
 
 ## Disclaimer
 

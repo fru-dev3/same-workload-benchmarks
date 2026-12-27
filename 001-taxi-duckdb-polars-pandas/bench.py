@@ -181,7 +181,7 @@ def main():
                     dead[engine] = size
                     log(f"{engine} stopped at {size}: not tried again at this or larger sizes")
                 time.sleep(2)
-    log(f"finished; raw results in {runs_path}")
+    log(f"finished; raw results in results/raw/{runs_path.name}")
 
 
 if __name__ == "__main__":

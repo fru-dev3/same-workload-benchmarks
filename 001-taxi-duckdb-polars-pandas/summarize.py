@@ -115,6 +115,18 @@ def summarize(res, charts):
             sc.append(row)
     sc = pd.DataFrame(sc)
     sc.to_csv(res / "scorecard.csv", index=False)
+    md = ["| Size | Tool | Status | Cold, median (min to max) | Warm, median (min to max) | Peak memory | Job lines |",
+          "|---|---|---|---|---|---|---|"]
+    for _, r in sc.iterrows():
+        def rng(k):
+            if pd.isna(r.get(f"{k}_total_s_median", float("nan"))):
+                return "n/a"
+            return f"{r[f'{k}_total_s_median']:.2f} s ({r[f'{k}_total_s_min']:.2f} to {r[f'{k}_total_s_max']:.2f})"
+        reason = r.get("reason", "")
+        status = r["status"] if (r["status"] == "finished" or pd.isna(reason) or not reason) else f"{r['status']}: {reason}"
+        mem = f"{r['peak_mem_gb']:.2f} GB" if not pd.isna(r.get("peak_mem_gb", float("nan"))) else "n/a"
+        md.append(f"| {r['size_label']} | {LABEL[r['engine']]} | {status} | {rng('cold')} | {rng('warm')} | {mem} | {'' if pd.isna(r.get('job_lines')) else int(r['job_lines'])} |")
+    (res / "scorecard.md").write_text("\n".join(md) + "\n")
 
     # breaking point: what was the last step each stopped process finished?
     bp = []
@@ -135,15 +147,24 @@ def summarize(res, charts):
 
 
 def make_charts(sc, st, charts, machine):
+    """Light charts in charts/, dark-mode copies in charts/dark/ for dark-mode films."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
+    _draw(sc, st, charts, machine, plt)
+    with plt.style.context("dark_background"):
+        _draw(sc, st, charts / "dark", machine, plt)
+
+
+def _draw(sc, st, charts, machine, plt):
     charts.mkdir(parents=True, exist_ok=True)
     sizes = [s for s in SIZE_ORDER if s in set(sc["size"])]
     ram = machine.get("ram_gb")
+    if isinstance(ram, float) and ram.is_integer():
+        ram = int(ram)
     model = {"MacBookPro15,2": "MacBook Pro 13-inch 2018, Intel i5"}.get(machine.get("model"), machine.get("model", ""))
-    sub = f"{model}, {ram} GB RAM. Median of 5 runs, black lines show min to max."
+    sub = f"{model}, {ram} GB RAM. Median of 5 runs, thin lines show min to max."
 
     def bars(metric, fname, title, ylabel, log=False, lines=(), subtitle=None):
         fig, ax = plt.subplots(figsize=(12, 6.75), dpi=160)
@@ -153,7 +174,19 @@ def make_charts(sc, st, charts, machine):
                 r = sc[(sc["size"] == size) & (sc.engine == e)]
                 x = j + (i - 1) * w
                 if r.empty or r.iloc[0].get("status") != "finished":
-                    why = "out of memory" if (not r.empty and "memory" in str(r.iloc[0].get("reason"))) else "did not finish"
+                    reason = "" if r.empty else str(r.iloc[0].get("reason"))
+                    status = "" if r.empty else str(r.iloc[0].get("status"))
+                    if "memory" in reason:
+                        why = "hit 5 GB wall"
+                    elif status.startswith("not run"):
+                        why = "out after\nmemory wall"
+                    else:
+                        why = "did not finish"
+                    if metric == "peak_mem_gb" and not r.empty and not pd.isna(r.iloc[0].get("peak_mem_gb")):
+                        pv = float(r.iloc[0]["peak_mem_gb"])
+                        ax.bar(x, pv, w, color="none", edgecolor="#C0392B", hatch="//", lw=1.5)
+                        ax.text(x, pv, f"{pv:.1f}\n{why}", ha="center", va="bottom", fontsize=8, color="#C0392B", fontweight="bold")
+                        continue
                     ax.text(x, 0.02, f"{LABEL[e]}\n{why}", transform=ax.get_xaxis_transform(), ha="center",
                             va="bottom", rotation=90, fontsize=9, color=COLOR[e], fontweight="bold")
                     continue
@@ -164,7 +197,7 @@ def make_charts(sc, st, charts, machine):
                     base = metric[: -len("_median")]
                     err = [[v - r[base + "_min"]], [r[base + "_max"] - v]]
                 ax.bar(x, v, w, color=COLOR[e], label=LABEL[e] if j == 0 or not ax.get_legend_handles_labels()[1].count(LABEL[e]) else None,
-                       yerr=err, capsize=3)
+                       yerr=err, capsize=3, ecolor="#777777")
                 ax.text(x, v, f"{v:.1f}" if v < 100 else f"{v:.0f}", ha="center", va="bottom", fontsize=8)
         for y, lab in lines:
             ax.axhline(y, color="#C0392B", ls="--", lw=1)

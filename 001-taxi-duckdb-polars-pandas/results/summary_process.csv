@@ -1,0 +1,14 @@
+size,engine,processes,ok,not_ok,reason,peak_mem_mb_median,peak_mem_mb_max,min_sys_mem_avail_pct,swap_growth_mb_max
+1m,duckdb,5,5,0,,129.1,133.8,32.6,0.0
+1m,pandas,5,5,0,,988.1,1062.8,26.4,0.0
+1m,polars,5,5,0,,374.0,395.3,30.4,0.0
+1y,duckdb,5,5,0,,467.2,485.4,23.2,570.0
+1y,polars,5,5,0,,1742.6,1786.7,21.1,1089.5
+3m,duckdb,5,5,0,,226.8,236.8,35.7,0.0
+3m,pandas,5,5,0,,2444.3,2469.1,24.2,767.5
+3m,polars,5,5,0,,756.4,807.2,32.7,0.0
+3y,duckdb,5,5,0,,540.1,562.0,32.3,0.0
+3y,polars,5,5,0,,1965.1,2011.7,28.8,725.5
+6m,duckdb,5,5,0,,349.0,358.6,27.7,-32.0
+6m,pandas,1,0,1,memory footprint passed 5.0 GB,5161.9,5161.9,22.0,1368.0
+6m,polars,5,5,0,,1265.3,1340.2,25.7,640.5

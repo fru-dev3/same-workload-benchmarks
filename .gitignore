@@ -18,3 +18,4 @@ config.toml
 # Pilot 002 results stay private until the vendor notice is done
 002-snowflake-sql-vs-snowpark/results/
 002-snowflake-sql-vs-snowpark/charts/
+.jupyter-settings/

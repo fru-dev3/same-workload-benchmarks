@@ -1,0 +1,66 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Taxi race</title>
+<style>
+ body{margin:0;background:#0f1115;color:#f2f2f2;font-family:-apple-system,Helvetica,Arial,sans-serif}
+ .wrap{width:min(1600px,92vw);margin:50px auto}
+ h1{font-size:44px;margin:0 0 6px} h2{font-size:26px;font-weight:400;color:#aab;margin:0 0 40px}
+ .lane{display:grid;grid-template-columns:220px 1fr 330px;align-items:center;gap:24px;margin:34px 0}
+ .name{font-size:34px;font-weight:700}
+ .track{height:56px;background:#1d212a;border-radius:10px;overflow:hidden;position:relative}
+ .bar{height:100%;width:0;border-radius:10px}
+ .flag{position:absolute;right:14px;top:12px;font-size:26px;font-weight:800;color:#fff;opacity:0}
+ .meta{font-size:26px;font-variant-numeric:tabular-nums}
+ .mem{height:12px;background:#1d212a;border-radius:6px;margin-top:8px;position:relative}
+ .memfill{height:100%;width:0;border-radius:6px;background:#8a93a6}
+ .ramline{position:absolute;right:0;top:-6px;bottom:-6px;width:3px;background:#C0392B}
+ .dnf .bar{background:#C0392B!important} .dnf .track{outline:2px solid #C0392B} .dnf .flag{opacity:1}
+ .clock{font-size:30px;color:#aab;margin-top:30px;font-variant-numeric:tabular-nums}
+ .note{font-size:18px;color:#778;margin-top:40px}
+</style></head><body><div class="wrap">
+<h1>Same 5 questions. Same laptop. Who finishes?</h1>
+<h2 id="sub"></h2>
+<div id="lanes"></div>
+<div class="clock" id="clock"></div>
+<div class="note">Replay of measured runs: median of 5 cold runs, MacBook Pro 13-inch 2018, 8 GB RAM. Speed scaled to fit the screen. Memory bar ends at 8.0 GB.</div>
+</div>
+<script>
+const DATA={"1m": [{"engine": "duckdb", "name": "DuckDB", "color": "#E8B10C", "seconds": 1.09, "peak_gb": 0.13, "dnf": false}, {"engine": "polars", "name": "Polars", "color": "#2F6FDE", "seconds": 0.36, "peak_gb": 0.39, "dnf": false}, {"engine": "pandas", "name": "Pandas", "color": "#7B3FA0", "seconds": 2.81, "peak_gb": 1.04, "dnf": false}], "1y": [{"engine": "duckdb", "name": "DuckDB", "color": "#E8B10C", "seconds": 4.77, "peak_gb": 0.47, "dnf": false}, {"engine": "polars", "name": "Polars", "color": "#2F6FDE", "seconds": 5.05, "peak_gb": 1.74, "dnf": false}, {"engine": "pandas", "name": "Pandas", "color": "#7B3FA0", "seconds": 0, "peak_gb": 0, "dnf": true, "skip": true, "why": "OUT OF MEMORY AT 6 MONTHS", "note": "stopped at 6 months"}], "3m": [{"engine": "duckdb", "name": "DuckDB", "color": "#E8B10C", "seconds": 1.7, "peak_gb": 0.23, "dnf": false}, {"engine": "polars", "name": "Polars", "color": "#2F6FDE", "seconds": 0.82, "peak_gb": 0.79, "dnf": false}, {"engine": "pandas", "name": "Pandas", "color": "#7B3FA0", "seconds": 10.54, "peak_gb": 2.41, "dnf": false}], "3y": [{"engine": "duckdb", "name": "DuckDB", "color": "#E8B10C", "seconds": 10.12, "peak_gb": 0.55, "dnf": false}, {"engine": "polars", "name": "Polars", "color": "#2F6FDE", "seconds": 11.3, "peak_gb": 1.96, "dnf": false}, {"engine": "pandas", "name": "Pandas", "color": "#7B3FA0", "seconds": 0, "peak_gb": 0, "dnf": true, "skip": true, "why": "OUT OF MEMORY AT 6 MONTHS", "note": "stopped at 6 months"}], "6m": [{"engine": "duckdb", "name": "DuckDB", "color": "#E8B10C", "seconds": 2.57, "peak_gb": 0.35, "dnf": false}, {"engine": "polars", "name": "Polars", "color": "#2F6FDE", "seconds": 1.86, "peak_gb": 1.31, "dnf": false}, {"engine": "pandas", "name": "Pandas", "color": "#7B3FA0", "seconds": 64.918, "peak_gb": 5.04, "dnf": true, "why": "OUT OF MEMORY"}]}, LABELS={"1m": "1 month, 3.5M trips", "3m": "3 months", "6m": "6 months", "1y": "1 year, 48.7M trips", "3y": "3 years, 128M trips"}, RAM=8.0;
+const q=new URLSearchParams(location.search);
+const size=q.get('size')||'3y', names=q.get('names')!=='0';
+const lanes=DATA[size]||[];
+document.getElementById('sub').textContent='NYC yellow taxi trips, '+(LABELS[size]||size);
+const order=['A','B','C'];
+const box=document.getElementById('lanes');
+lanes.forEach((l,i)=>{
+  const d=document.createElement('div');d.className='lane';d.id='lane'+i;
+  d.innerHTML='<div class="name" style="color:'+(names?l.color:'#ddd')+'">'+(names?l.name:'Tool '+order[i])+'</div>'+
+   '<div><div class="track"><div class="bar" style="background:'+(names?l.color:'#9aa3b5')+'"></div><div class="flag">'+(l.why||'')+'</div></div>'+
+   '<div class="mem"><div class="memfill"></div><div class="ramline"></div></div></div>'+
+   '<div class="meta"><span class="t">0.0 s</span> &nbsp; <span class="m">0.0 GB</span></div>';
+  box.appendChild(d);
+});
+const slow=Math.max(...lanes.map(l=>l.seconds),1), SCREEN=12000;
+let t0=null;
+function frame(ts){
+  if(t0===null)t0=ts;
+  const el=ts-t0, real=el/SCREEN*slow; let done=true;
+  lanes.forEach((l,i)=>{
+    const d=document.getElementById('lane'+i);
+    if(l.skip){d.classList.add('dnf');d.querySelector('.t').textContent=l.note;d.querySelector('.m').textContent='';return;}
+    const f=Math.min(real/Math.max(l.seconds,1e-9),1);
+    const end=f>=1;
+    if(!end)done=false;
+    const w=l.dnf?f*Math.min(0.92,l.seconds/slow):f;
+    d.querySelector('.bar').style.width=(l.dnf?w*100:f*100)+'%';
+    d.querySelector('.memfill').style.width=Math.min(f*l.peak_gb/RAM,1)*100+'%';
+    d.querySelector('.t').textContent=(f*l.seconds).toFixed(1)+' s';
+    d.querySelector('.m').textContent=(f*l.peak_gb).toFixed(2)+' GB';
+    if(end&&l.dnf)d.classList.add('dnf');
+  });
+  document.getElementById('clock').textContent='elapsed (real time): '+Math.min(real,slow).toFixed(1)+' s';
+  if(!done)requestAnimationFrame(frame);
+}
+function start(){t0=null;lanes.forEach((l,i)=>{if(!l.skip)document.getElementById('lane'+i).classList.remove('dnf')});requestAnimationFrame(frame);}
+document.addEventListener('keydown',e=>{if(e.key==='r'||e.key==='R')start();});
+setTimeout(start,800);
+</script></body></html>
