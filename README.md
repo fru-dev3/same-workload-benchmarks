@@ -9,6 +9,7 @@ Code, demo data, prompts and answer keys for the tutorials on the [fru.dev + You
 | Tool | Project | What you get |
 |---|---|---|
 | Gemini | [Life sciences: citation check and single-cell QC](ai-assistants/gemini/life-sciences-citations-qc/) | Notebook, scripts, prompts, answer key |
+| Claude Desktop | [Operations and logistics: late container, 3PL scorecard, dock capacity, runbook](ai-assistants/claude-desktop/logistics-operations/) | Demo data, prompts, answer key |
 
 ### Data engineering
 

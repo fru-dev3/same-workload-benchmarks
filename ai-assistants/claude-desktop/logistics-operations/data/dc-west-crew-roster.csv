@@ -1,0 +1,8 @@
+role_id,role,shift,paid_hours_per_day,work_days,note
+R1,Receiver,06:00 to 14:30,8,Mon-Sat,"Unload, count, scan, put away. Not trained on pressure testing."
+R2,Receiver,06:00 to 14:30,8,Mon-Sat,"Unload, count, scan, put away. Not trained on pressure testing."
+R3,Receiver,06:00 to 14:30,8,Mon-Sat,"Unload, count, scan, put away. Not trained on pressure testing."
+I1,Inspector,06:00 to 14:30,8,Mon-Sat,Pressure test and visual check. Not cleared to drive forklifts or receive.
+I2,Inspector,06:00 to 14:30,8,Mon-Sat,Pressure test and visual check. Not cleared to drive forklifts or receive.
+I3,Inspector,06:00 to 14:30,8,Mon-Sat,Pressure test and visual check. Not cleared to drive forklifts or receive.
+L1,Dock lead,06:00 to 14:30,8,Mon-Sat,Runs the floor. Not counted in hands-on hours.

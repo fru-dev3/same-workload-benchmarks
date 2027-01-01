@@ -1,0 +1,5 @@
+shipment_id,sku,units,cartons,mode,carrier,eta,eta_status,note
+KR-4476,PORT-45,600,75,truck,Crossdock Freight,2026-12-10,CONFIRMED,
+KR-4475,NS-20F,900,150,truck,Crossdock Freight,2026-12-11,CONFIRMED,New date from carrier
+KR-4479,PORT-45,1600,200,truck,Crossdock Freight,2026-12-14,CONFIRMED,
+KR-4471,EMBER-2,6000,1000,ocean,,2026-12-13,NOT_CONFIRMED,Held at Port of Long Beach for a customs exam. DC-West closed Sundays.

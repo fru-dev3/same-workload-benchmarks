@@ -1,0 +1,5 @@
+claim_id,load_id,filed_date,damaged_cartons,damaged_weight,weight_uom,carrier_offer_usd,status,paid_date
+CLM-2191,CF-10012,2026-10-13,8,72,KG,317.47,PAID,2026-11-03
+CLM-2198,CF-10029,2026-10-26,9,81,KG,357.15,PAID,2026-11-18
+CLM-2207,CF-10044,2026-11-10,18,180,KG,360.00,OFFER_RECEIVED,
+CLM-2214,CF-10071,2026-12-03,6,54,KG,,OPEN,

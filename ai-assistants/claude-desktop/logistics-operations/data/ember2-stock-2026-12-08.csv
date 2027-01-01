@@ -1,0 +1,7 @@
+location,sku,lot,qty,status,note
+DC-East,EMBER-2,E2-2609,520,AVAILABLE,
+DC-East,EMBER-2,E2-2610,720,AVAILABLE,
+DC-West,EMBER-2,E2-2609,40,AVAILABLE,
+DC-West,EMBER-2,E2-2610,50,AVAILABLE,
+DC-West,EMBER-2,E2-2611,1800,HOLD,"Valve test: 14 of 450 sampled failed (3.1%), limit 0.5%. Quality hold."
+IN_TRANSIT,EMBER-2,,6000,INBOUND,"KR-4471. ETA DC-West 2026-12-13, not confirmed."

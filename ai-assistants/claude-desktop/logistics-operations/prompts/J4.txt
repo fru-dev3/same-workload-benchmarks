@@ -1,0 +1,1 @@
+Late inbound ocean container, for the supply chain planning team. Use late-container-notes.md and promise-rules.md. promise-rules.md holds the current rules, in force since November 27; the notes go back to 2024. Use roles, not names or phone numbers, in the escalation table. Save it as runbook-late-ocean-container.md.

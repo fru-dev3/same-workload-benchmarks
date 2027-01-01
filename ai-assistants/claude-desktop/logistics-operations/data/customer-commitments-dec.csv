@@ -1,0 +1,3 @@
+order_ref,customer,sku,qty,need_by,status,value_usd,note
+GW-1207,Greatwater Sports,EMBER-2,4000,2026-12-15,PO_RECEIVED,312000,Holiday ad deadline. Wholesale USD 78.00 each.
+CM-2001,Cinder Mesa Health System,EMBER-2-KIT,2000,2026-12-18,NOT_SIGNED,1400000,"Deal not signed; asks for a delivery guarantee. Kit: EMBER-2, PORT-45, NS-20F, FUEL-230, MUG-SET. USD 700 each."
