@@ -11,6 +11,12 @@ Code, demo data, prompts and answer keys for the tutorials on the [fru.dev + You
 | Gemini | [Life sciences: citation check and single-cell QC](ai-assistants/gemini/life-sciences-citations-qc/) | Notebook, scripts, prompts, answer key |
 | Claude Desktop | [Operations and logistics: late container, 3PL scorecard, dock capacity, runbook](ai-assistants/claude-desktop/logistics-operations/) | Demo data, prompts, answer key |
 
+### Coding agents
+
+| Tool | Project | What you get |
+|---|---|---|
+| Claude Code, Codex, OpenCode | [Same local gateway comparison](coding-agents/comparisons/claude-code-codex-opencode-same-gateway/) | Demo code, tests, configs, prompt, answer key |
+
 ### Data engineering
 
 | Tool | Project | What you get |

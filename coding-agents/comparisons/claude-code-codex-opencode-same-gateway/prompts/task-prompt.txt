@@ -1,0 +1,1 @@
+Kettle Ridge shipping SLA tests are failing. Fix sla_calc.py so all tests in tests/ pass without editing any file under tests/. Run python3 -m unittest discover -s tests -v to verify, then give a 2-line summary for support.
