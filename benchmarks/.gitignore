@@ -1,0 +1,10 @@
+# data is downloaded, never committed
+**/data/
+*.parquet
+*.duckdb
+*.duckdb.wal
+tools/
+.jupyter-settings/
+# Pilot 002 results are never published here
+002-snowflake-sql-vs-snowpark/results/
+002-snowflake-sql-vs-snowpark/charts/

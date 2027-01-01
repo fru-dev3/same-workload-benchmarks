@@ -1,0 +1,11 @@
+# Apache Hop 2.20 AI Assistant Settings (Local Ollama, Network Off)
+# - Enable in: Configuration -> Plugins -> AI Assistant -> Enable the AI Assistant
+# - Metadata -> AI Provider: local ollama
+#   - Endpoint: http://localhost:11434
+#   - Model: qwen3:4b-instruct
+#   - Timeout: 300 seconds
+#   - Thinking: Off
+#   - API key: (empty)
+# - Open in pipeline canvas: Ctrl+Shift+A
+
+Explain what this pipeline does, step by step, in under 120 words.

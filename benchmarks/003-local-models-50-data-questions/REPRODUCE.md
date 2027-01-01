@@ -5,8 +5,8 @@ Expected cost: **$0** (local machine, public data, free models). Disk: about 6 G
 ## 1. Code and Python
 
 ```bash
-git clone https://github.com/fru-dev3/same-workload-benchmarks.git
-cd same-workload-benchmarks/003-local-models-50-data-questions
+git clone https://github.com/fru-dev3/frudevplus.git
+cd frudevplus/benchmarks/003-local-models-50-data-questions
 python3.12 -m venv .venv            # or: uv venv --python 3.12 .venv
 .venv/bin/pip install -r requirements.txt
 ```

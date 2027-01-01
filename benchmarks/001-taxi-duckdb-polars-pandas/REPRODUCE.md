@@ -5,8 +5,8 @@ Expected cost: **$0** (local machine, public data). Expected time: about 15 minu
 ## 1. Get the code and a Python environment
 
 ```bash
-git clone https://github.com/fru-dev3/same-workload-benchmarks.git
-cd same-workload-benchmarks/001-taxi-duckdb-polars-pandas
+git clone https://github.com/fru-dev3/frudevplus.git
+cd frudevplus/benchmarks/001-taxi-duckdb-polars-pandas
 python3.12 -m venv .venv            # or: uv venv --python 3.12 .venv
 .venv/bin/pip install -r requirements.txt
 ```

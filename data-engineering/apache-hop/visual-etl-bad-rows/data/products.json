@@ -1,0 +1,8 @@
+[
+  {"sku": "EMBER-2", "name": "Ember 2 backpacking stove", "category": "Stoves", "list_price": 129.00},
+  {"sku": "LAKE-3", "name": "Lakeshore 3 tent", "category": "Tents", "list_price": 389.00},
+  {"sku": "LAKE-2", "name": "Lakeshore 2 tent", "category": "Tents", "list_price": 299.00},
+  {"sku": "PORT-45", "name": "Portage 45 pack", "category": "Packs", "list_price": 219.00},
+  {"sku": "PORT-30", "name": "Portage 30 pack", "category": "Packs", "list_price": 179.00},
+  {"sku": "NS-20F", "name": "Northstar 20F bag", "category": "Sleep", "list_price": 279.00}
+]

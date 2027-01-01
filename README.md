@@ -1,21 +1,33 @@
-# Same workload. Same rules. Real results.
+# fru.dev + project files
 
-Open, reproducible head-to-head tests of data tools. Each folder is one test: the same job for every tool, idiomatic code, 5 or more runs, cold and warm, and every number traceable to a raw log in this repo.
+Code, demo data, prompts and answer keys for the tutorials on the [fru.dev + YouTube channel](https://www.youtube.com/@frudevplus). One folder per video, grouped by topic and then by tool.
 
-| # | Test | Question | Status |
-|---|---|---|---|
-| 001 | [DuckDB vs Polars vs Pandas](001-taxi-duckdb-polars-pandas/) | Your laptop vs 3 years of NYC taxi trips: who answers 5 real questions fastest, and who runs out of memory first? | results published |
-| 002 | [Snowflake: SQL worksheet vs Snowpark Python](002-snowflake-sql-vs-snowpark/) | The same daily revenue report built twice: time, credits, dollars per month, lines of code | code and method published, results not published |
-| 003 | [Free local models, 50 data questions](003-local-models-50-data-questions/) | Which free model (9B or under) answers the most plain-English data questions right, and how often is it wrong but sure? | harness published, runs pending |
+## Projects
 
-Each test folder has:
+### AI assistants
 
-- `README.md`: the question, setup, versions, sizes, prices, date, results and caveats
-- `REPRODUCE.md`: exact steps and expected cost
-- the job code for every tool, the runner, the summary script
-- `results/`: raw run logs (JSON lines) and summary CSVs
-- `charts/`: the charts used in the video
+| Tool | Project | What you get |
+|---|---|---|
+| Gemini | [Life sciences: citation check and single-cell QC](ai-assistants/gemini/life-sciences-citations-qc/) | Notebook, scripts, prompts, answer key |
 
-Rules for every test: [METHODOLOGY.md](METHODOLOGY.md). Found something unfair? Open an issue with the change and we will rerun.
+### Data engineering
 
-License: MIT.
+| Tool | Project | What you get |
+|---|---|---|
+| Apache Hop | [Visual ETL pipeline that catches bad rows](data-engineering/apache-hop/visual-etl-bad-rows/) | Demo data, build steps, SQL checks, answer key |
+
+### Benchmarks
+
+Same workload. Same rules. Real results. See the [list of tests](benchmarks/) and the [method](benchmarks/METHODOLOGY.md).
+
+## Get one project
+
+Each folder works on its own. Clone the repo, go to the folder and follow its README:
+
+```bash
+git clone --depth 1 https://github.com/fru-dev3/frudevplus.git
+```
+
+How folders are named and where a new project goes: [STRUCTURE.md](STRUCTURE.md).
+
+Demo companies, people and numbers are made up unless a project's README names a public dataset. Public datasets keep their own license. Everything else: [MIT](LICENSE).

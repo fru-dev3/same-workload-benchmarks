@@ -14,8 +14,8 @@ You need a role that can create a warehouse, a database and temporary functions.
 ## 2. Client side
 
 ```bash
-git clone https://github.com/fru-dev3/same-workload-benchmarks.git
-cd same-workload-benchmarks/002-snowflake-sql-vs-snowpark
+git clone https://github.com/fru-dev3/frudevplus.git
+cd frudevplus/benchmarks/002-snowflake-sql-vs-snowpark
 python3.11 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
