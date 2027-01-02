@@ -1,0 +1,13 @@
+sku,product_name,category,unit_price,units_sold,units_returned,days_to_return,return_reason
+KR-STV-01,Trailhead Pocket Stove,Stoves,68,140,14,18,Igniter jam
+KR-STV-02,RidgeLine Dual Burner Stove,Stoves,145,80,12,34,Regulator leak
+KR-TNT-01,Alpine 2P Backpacking Tent,Tents,290,100,18,48,Zipper snag
+KR-TNT-02,Basecamp 4P Dome Tent,Tents,420,60,9,39,Bent pole
+KR-BAG-01,Summit 20F Down Sleeping Bag,Sleeping Bags,240,120,6,14,Too narrow
+KR-BAG-02,Canyon 40F Synthetic Bag,Sleeping Bags,130,150,15,52,Seam tear
+KR-LNT-01,CampGlow Solar Lantern,Lanterns,45,200,26,32,Battery drain
+KR-LNT-02,Beacon Rechargeable Lantern,Lanterns,60,160,8,21,Dim low mode
+KR-PCK-01,Switchback 28L Daypack,Daypacks,115,180,9,27,Strap rub
+KR-PCK-02,Timberline 45L Pack,Daypacks,185,100,16,56,Frame creak
+KR-PAD-01,CloudRest Insulated Pad,Sleeping Pads,110,150,21,42,Valve leak
+KR-POL-01,Granite Carbon Trekking Poles,Trekking Poles,95,120,12,61,Lock slip

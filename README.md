@@ -44,6 +44,7 @@ Code, demo data, prompts and answer keys for the tutorials on the [fru.dev + You
 | ToolJet | [Build an internal stock app](apps-and-tools/tooljet/internal-stock-app/) | Install scripts, demo data, query code, answer key |
 | Hasura | [Build a GraphQL API on Postgres](apps-and-tools/hasura/graphql-api-on-postgres/) | Compose file, SQL, queries, answer key |
 | Blood | [Build a restock order tool](apps-and-tools/blood/restock-order-tool/) | Every step of the program, data file, answer key |
+| marimo and JupyterLab | [Same data, same four tasks](apps-and-tools/marimo/marimo-vs-jupyterlab/) | Both notebooks, data file, answer key |
 
 ### Benchmarks
 
