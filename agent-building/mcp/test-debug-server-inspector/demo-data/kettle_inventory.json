@@ -1,0 +1,95 @@
+{
+  "company": "Kettle Ridge Gear (Fictional)",
+  "warehouse": "Boulder Distribution Annex",
+  "currency": "USD",
+  "items": [
+    {
+      "sku": "KR-STOVE-01",
+      "name": "Trailhead Titanium Pocket Stove",
+      "category": "cooking",
+      "unit_cost": 28.5,
+      "retail_price": 64.0,
+      "stock_on_hand": 6,
+      "reorder_point": 20,
+      "lead_time_days": 9,
+      "aisle": "A-03"
+    },
+    {
+      "sku": "KR-TENT-04",
+      "name": "Alpine Ridge 2P Ultralight Tent",
+      "category": "shelter",
+      "unit_cost": 142.0,
+      "retail_price": 319.0,
+      "stock_on_hand": 4,
+      "reorder_point": 12,
+      "lead_time_days": 14,
+      "aisle": "B-01"
+    },
+    {
+      "sku": "KR-PACK-09",
+      "name": "Granite 45L Rolltop Pack",
+      "category": "packs",
+      "unit_cost": 68.0,
+      "retail_price": 159.0,
+      "stock_on_hand": 19,
+      "reorder_point": 15,
+      "lead_time_days": 11,
+      "aisle": "C-02"
+    },
+    {
+      "sku": "KR-LAMP-02",
+      "name": "Ember USB-C Camp Lantern",
+      "category": "lighting",
+      "unit_cost": 14.25,
+      "retail_price": 34.0,
+      "stock_on_hand": 3,
+      "reorder_point": 25,
+      "lead_time_days": 7,
+      "aisle": "A-08"
+    },
+    {
+      "sku": "KR-BAG-07",
+      "name": "Timberline 20F Down Quilt",
+      "category": "sleep",
+      "unit_cost": 118.0,
+      "retail_price": 265.0,
+      "stock_on_hand": 11,
+      "reorder_point": 10,
+      "lead_time_days": 12,
+      "aisle": "B-05"
+    },
+    {
+      "sku": "KR-FILTER-05",
+      "name": "Creekside Hollow-Fiber Water Filter",
+      "category": "hydration",
+      "unit_cost": 16.5,
+      "retail_price": 39.0,
+      "stock_on_hand": 8,
+      "reorder_point": 18,
+      "lead_time_days": 6,
+      "aisle": "A-04"
+    },
+    {
+      "sku": "KR-PAD-03",
+      "name": "Mesa R4.2 Insulated Sleeping Pad",
+      "category": "sleep",
+      "unit_cost": 54.0,
+      "retail_price": 129.0,
+      "stock_on_hand": 22,
+      "reorder_point": 14,
+      "lead_time_days": 10,
+      "aisle": "B-06"
+    },
+    {
+      "sku": "KR-POLES-06",
+      "name": "Switchback Carbon Trekking Poles (Pair)",
+      "category": "accessories",
+      "unit_cost": 39.0,
+      "retail_price": 89.0,
+      "stock_on_hand": 16,
+      "reorder_point": 12,
+      "lead_time_days": 8,
+      "aisle": "C-07"
+    }
+  ]
+}

@@ -17,6 +17,12 @@ Code, demo data, prompts and answer keys for the tutorials on the [fru.dev + You
 |---|---|---|
 | Claude Code, Codex, OpenCode | [Same local gateway comparison](coding-agents/comparisons/claude-code-codex-opencode-same-gateway/) | Demo code, tests, configs, prompt, answer key |
 
+### Agent building
+
+| Tool | Project | What you get |
+|---|---|---|
+| MCP | [Test, debug and fix a server with MCP Inspector](agent-building/mcp/test-debug-server-inspector/) | Python MCP server, test script, steps, answer key |
+
 ### Data engineering
 
 | Tool | Project | What you get |
