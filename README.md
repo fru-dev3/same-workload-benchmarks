@@ -28,6 +28,7 @@ Code, demo data, prompts and answer keys for the tutorials on the [fru.dev + You
 | Tool | Project | What you get |
 |---|---|---|
 | Portainer | [Run a first container and a stack from the browser](apps-and-tools/portainer/first-container-and-stack/) | Compose file, scripts, steps |
+| JMeter | [Load test your first API](apps-and-tools/jmeter/first-load-test/) | Demo API, data file, test plan, answer key |
 
 ### Benchmarks
 
