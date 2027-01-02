@@ -23,6 +23,12 @@ Code, demo data, prompts and answer keys for the tutorials on the [fru.dev + You
 |---|---|---|
 | Apache Hop | [Visual ETL pipeline that catches bad rows](data-engineering/apache-hop/visual-etl-bad-rows/) | Demo data, build steps, SQL checks, answer key |
 
+### Apps and tools
+
+| Tool | Project | What you get |
+|---|---|---|
+| Portainer | [Run a first container and a stack from the browser](apps-and-tools/portainer/first-container-and-stack/) | Compose file, scripts, steps |
+
 ### Benchmarks
 
 Same workload. Same rules. Real results. See the [list of tests](benchmarks/) and the [method](benchmarks/METHODOLOGY.md).
