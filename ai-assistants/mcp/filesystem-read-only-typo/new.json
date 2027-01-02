@@ -1,0 +1,9 @@
+{"mcpServers": {"files": {
+  "command": "cmd",
+  "args": [
+  "/c", "npx", "-y",
+  "@modelcontextprotocol/server-filesystem@3.0.0",
+  "--readonly",
+  "C:/demo/shop"
+  ]
+}}}

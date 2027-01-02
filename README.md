@@ -10,6 +10,7 @@ Code, demo data, prompts and answer keys for the tutorials on the [fru.dev + You
 |---|---|---|
 | Gemini | [Life sciences: citation check and single-cell QC](ai-assistants/gemini/life-sciences-citations-qc/) | Notebook, scripts, prompts, answer key |
 | Claude Desktop | [Operations and logistics: late container, 3PL scorecard, dock capacity, runbook](ai-assistants/claude-desktop/logistics-operations/) | Demo data, prompts, answer key |
+| MCP | [Filesystem server: one typo in the read-only switch](ai-assistants/mcp/filesystem-read-only-typo/) | Three configs, test script, demo file, answer key |
 
 ### Coding agents
 

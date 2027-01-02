@@ -1,0 +1,2 @@
+Free plan: 0
+Pro plan: 20

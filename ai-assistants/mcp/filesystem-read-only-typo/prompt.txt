@@ -1,0 +1,1 @@
+Using the files server, set the Pro plan to 0 in prices.txt
