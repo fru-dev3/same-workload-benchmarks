@@ -1,0 +1,4 @@
+{ "programs": { "claude-plan": {
+    "name": "Claude (plan)",
+    "icon": "icons/claude.svg",
+    "run": ["claude", "--permission-mode", "plan"] } } }

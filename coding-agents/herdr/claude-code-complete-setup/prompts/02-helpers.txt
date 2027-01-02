@@ -1,0 +1,1 @@
+Run hc --skill and tell me in three lines how you start a helper and read its answer.

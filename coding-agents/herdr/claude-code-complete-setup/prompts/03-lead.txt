@@ -1,0 +1,1 @@
+Issue #212 (issues/212.md). Chidi's first try is on this branch and the tests pass. Start a second Claude as a reviewer in plan mode with hc (run hc --skill first), ask it to check the fix against the issue, wait for its answer, then fix whatever it finds with a test first. When the whole suite is green, give me one line for support with the new promised date.

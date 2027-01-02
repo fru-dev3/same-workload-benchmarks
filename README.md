@@ -16,6 +16,7 @@ Code, demo data, prompts and answer keys for the tutorials on the [fru.dev + You
 | Tool | Project | What you get |
 |---|---|---|
 | Claude Code, Codex, OpenCode | [Same local gateway comparison](coding-agents/comparisons/claude-code-codex-opencode-same-gateway/) | Demo code, tests, configs, prompt, answer key |
+| Herdr | [Claude Code inside Herdr: complete setup](coding-agents/herdr/claude-code-complete-setup/) | Example repo, prompts, tile config, answer key |
 
 ### Agent building
 
