@@ -1,0 +1,20 @@
+diff --git a/sla_calc.py b/sla_calc.py
+index e214ba2..d143ce1 100644
+--- a/sla_calc.py
++++ b/sla_calc.py
+@@ -11,12 +11,13 @@ def quote_order(order: dict) -> dict:
+     qty = int(order["qty"])
+     rush = bool(order.get("rush", False))
+ 
+-    shippable = on_hand + on_hold
++    shippable = on_hand
+     window = "Ships tomorrow" if shippable >= qty else "Backordered"
+ 
+     freight = 0.0 if subtotal >= FREE_SHIPPING_THRESHOLD_USD else 18.50
+     if rush:
+-        freight += round(subtotal * 0.12, 2)
++        surcharge = round(subtotal * 0.12, 2)
++        freight += min(surcharge, RUSH_SURCHARGE_CAP_USD)
+ 
+     return {
+         "order_id": order["order_id"],

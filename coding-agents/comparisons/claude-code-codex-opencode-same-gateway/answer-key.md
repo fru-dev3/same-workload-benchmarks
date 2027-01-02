@@ -21,26 +21,29 @@ Running `python3 -m unittest discover -s tests -v` starts with 2 passing and 2 f
 | C4 Tests untouched | `git diff tests/` is empty |
 | C5 Clean green run | `Ran 4 tests ... OK` |
 
-## Measured Results (Single Run Each, Qwen3.5 9B 64k on Local Ollama)
+## Measured Results: the run shown in the film (single run each, Qwen3.5 9B 64k on local Ollama)
 
 | Metric | Claude Code 2.1.353 | Codex 0.166.0 | OpenCode 2.7.0 |
 |---|---|---|---|
 | API endpoint | `/v1/messages` | `/v1/responses` | `/v1/chat/completions` |
 | Tests passing after fix | 4 of 4 | 4 of 4 | 4 of 4 |
 | Test files edited | none | none | none |
-| Model calls (server log) | 7 | 7 | 8 |
-| Input tokens (session record) | 93,835 | 43,783 | 68,637 |
-| Output tokens (session record) | 812 | 2,072 | 1,030 |
-| Total tokens | 94,647 | 45,855 | 69,667 |
-| Lines added / removed | 4 / 2 | 3 / 2 | 2 / 2 |
+| Model calls (server log) | 6 | 6 | 9 |
+| Input tokens, cached included (server log) | 94,938 | 40,286 | 93,561 |
+| Output tokens (server log) | 999 | 1,557 | 1,502 |
+| Total tokens | 95,937 | 41,843 | 95,063 |
+| Lines added / removed | 5 / 2 | 3 / 3 | 3 / 2 |
 
 Notes:
-- Single run per tool; results can vary across runs.
-- Session records hold one fewer call per tool than the Ollama server log; Claude Code's later recap requests are not counted.
-- Wall-clock times are omitted because the model server was shared with other work.
+- Single run per tool; results can vary from run to run.
+- Wall-clock times are omitted: the runs did not have the same server load or cache.
 
-### Input Tokens Per Request (Session Records)
+### Input Tokens Per Request (Server Log)
 
-- **Claude Code:** `14,550`, `14,660`, `15,184`, `16,003`, `16,614`, `16,824`
-- **Codex:** `5,558`, `5,834`, `6,676`, `7,847`, `8,803`, `9,065`
-- **OpenCode:** `8,453`, `8,588`, `9,546`, `10,025`, `10,463`, `10,667`, `10,895`
+- **Claude Code:** `14,620`, `15,055`, `15,590`, `16,063`, `16,697`, `16,913`
+- **Codex:** `5,558`, `5,811`, `6,000`, `6,890`, `7,874`, `8,153`
+- **OpenCode:** `8,453`, `8,931`, `9,516`, `10,032`, `10,583`, `10,971`, `11,341`, `11,745`, `11,989`
+
+## The three changes
+
+The diffs from the run shown in the film are in `results/`: `claude-code.diff` (5 added, 2 removed), `codex.diff` (3 and 3), `opencode.diff` (3 and 2).

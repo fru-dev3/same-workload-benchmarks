@@ -1,0 +1,24 @@
+diff --git a/sla_calc.py b/sla_calc.py
+index e214ba2..29620a8 100644
+--- a/sla_calc.py
++++ b/sla_calc.py
+@@ -7,16 +7,16 @@ FREE_SHIPPING_THRESHOLD_USD = 150.0
+ def quote_order(order: dict) -> dict:
+     subtotal = float(order["subtotal_usd"])
+     on_hand = int(order["on_hand"])
+-    on_hold = int(order["quality_hold"])
+     qty = int(order["qty"])
+     rush = bool(order.get("rush", False))
+ 
+-    shippable = on_hand + on_hold
++    shippable = on_hand  # quality_hold items not counted as shippable
+     window = "Ships tomorrow" if shippable >= qty else "Backordered"
+ 
+     freight = 0.0 if subtotal >= FREE_SHIPPING_THRESHOLD_USD else 18.50
+     if rush:
+-        freight += round(subtotal * 0.12, 2)
++        freight_surcharge = min(subtotal * 0.12, RUSH_SURCHARGE_CAP_USD)
++        freight += round(freight_surcharge, 2)
+ 
+     return {
+         "order_id": order["order_id"],
