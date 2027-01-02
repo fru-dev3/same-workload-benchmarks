@@ -1,0 +1,66 @@
+[
+  {
+    "number": 212,
+    "title": "App says \"ships tomorrow\" for backordered Ember 2",
+    "label": "bug",
+    "state": "open",
+    "assignee": "Chidi Obi",
+    "body": "Order page promises tomorrow when the order can only ship from in-transit stock, and counts units on quality hold as stock. See issues/212.md. Failing test: tests/test_eta.py::test_backorder_waits_for_container_and_skips_quality_hold."
+  },
+  {
+    "number": 214,
+    "title": "Warranty lookup by serial number",
+    "label": "feature",
+    "state": "open",
+    "assignee": "Ana Duarte",
+    "body": "Support wants to look up a stove's warranty from the serial."
+  },
+  {
+    "number": 210,
+    "title": "Order page: show carrier tracking link",
+    "label": "feature",
+    "state": "open",
+    "assignee": "Dee Walsh",
+    "body": "PR #213."
+  },
+  {
+    "number": 209,
+    "title": "Login fails after password reset on Android",
+    "label": "bug",
+    "state": "open",
+    "assignee": "",
+    "body": "Repro on Android 15 only."
+  },
+  {
+    "number": 207,
+    "title": "Docs: how the ETA is computed",
+    "label": "docs",
+    "state": "open",
+    "assignee": "",
+    "body": "No page explains the order page date."
+  },
+  {
+    "number": 205,
+    "title": "Order page copy: 'Ships by <date>'",
+    "label": "feature",
+    "state": "closed",
+    "assignee": "Ana Duarte",
+    "body": "Merged in 3.7.0."
+  },
+  {
+    "number": 198,
+    "title": "Stock export: add on_hold and in_transit columns",
+    "label": "chore",
+    "state": "closed",
+    "assignee": "Chidi Obi",
+    "body": "Done in 3.6.0."
+  },
+  {
+    "number": 188,
+    "title": "ETA: receiving and inspection lead times",
+    "label": "feature",
+    "state": "closed",
+    "assignee": "Chidi Obi",
+    "body": "Constants added (RECEIVING_DAYS, INSPECTION_DAYS); wiring them into ship_date left for a follow-up."
+  }
+]

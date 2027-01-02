@@ -1,0 +1,42 @@
+[
+  {
+    "sku": "EMBER-2",
+    "warehouse": "DC-East",
+    "on_hand": 1240,
+    "on_hold": 0,
+    "in_transit": 0,
+    "transit_eta": null
+  },
+  {
+    "sku": "EMBER-2",
+    "warehouse": "DC-West",
+    "on_hand": 90,
+    "on_hold": 1800,
+    "in_transit": 6000,
+    "transit_eta": "2026-12-13"
+  },
+  {
+    "sku": "LAKE-3",
+    "warehouse": "DC-East",
+    "on_hand": 610,
+    "on_hold": 0,
+    "in_transit": 0,
+    "transit_eta": null
+  },
+  {
+    "sku": "LAKE-3",
+    "warehouse": "DC-West",
+    "on_hand": 340,
+    "on_hold": 0,
+    "in_transit": 0,
+    "transit_eta": null
+  },
+  {
+    "sku": "PORT-45",
+    "warehouse": "DC-West",
+    "on_hand": 780,
+    "on_hold": 0,
+    "in_transit": 0,
+    "transit_eta": null
+  }
+]

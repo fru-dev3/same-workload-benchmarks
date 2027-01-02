@@ -1,0 +1,1 @@
+Issue #212: the app tells customers an Ember 2 "ships tomorrow" when it is backordered. Run the failing test, fix eta.py so the ETA counts stock in transit and quality holds, have a second agent review the fix, and give me one line for support with the new promised date.

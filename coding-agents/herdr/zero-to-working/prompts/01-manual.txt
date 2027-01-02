@@ -1,0 +1,1 @@
+Read ~/.config/herdr-app/AGENTS.md, then tell me what you can change in Herdr.

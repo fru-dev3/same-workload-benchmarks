@@ -1,0 +1,24 @@
+[
+  {
+    "number": 213,
+    "title": "Order page: carrier tracking link (#210)",
+    "author": "Dee Walsh",
+    "status": "approved",
+    "branch": "tracking-link",
+    "files": [
+      "orders.py"
+    ],
+    "note": "CI red on the #212 test (unrelated)."
+  },
+  {
+    "number": 215,
+    "title": "Warranty lookup by serial (#214)",
+    "author": "Ana Duarte",
+    "status": "draft",
+    "branch": "warranty-lookup",
+    "files": [
+      "warranty.py"
+    ],
+    "note": "No tests yet."
+  }
+]

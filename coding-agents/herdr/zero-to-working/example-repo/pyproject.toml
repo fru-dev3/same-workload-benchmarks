@@ -1,0 +1,8 @@
+[project]
+name = "kettle-ridge-api"
+version = "3.7.2"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
