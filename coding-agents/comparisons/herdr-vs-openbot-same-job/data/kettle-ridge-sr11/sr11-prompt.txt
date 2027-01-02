@@ -1,0 +1,4 @@
+Elena from Sales asks: can we still ship Greatwater Sports 4,000 Ember 2 stoves by December 15?
+Use only the Kettle Ridge files. Answer yes or no first. Then the numbers behind it, a plan that
+splits the stoves we can ship between Greatwater and Cinder Mesa Health, and a short draft note from
+Jordan Pike to Greatwater's buyer. Do not send anything. Save it as greatwater-answer.md.

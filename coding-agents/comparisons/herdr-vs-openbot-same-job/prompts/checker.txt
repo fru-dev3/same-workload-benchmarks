@@ -1,0 +1,1 @@
+Read answer-a.md and answer-b.md. Using only the files in this folder, say which answer counts stock that cannot ship (quality hold or in transit) and give the right shippable number with the file each number comes from.
