@@ -1,0 +1,17 @@
+sku,name,category,warehouse,on_hand,reorder_point,unit_price
+KR-1001,Trail Kettle 1L,Cookware,Boulder,42,20,34.00
+KR-1002,Ridge Stove Mini,Stoves,Boulder,8,15,59.00
+KR-1003,Fuel Canister 230g,Fuel,Boulder,120,80,6.50
+KR-1004,Summit Mug,Cookware,Duluth,65,30,14.00
+KR-1005,Alpine Down Jacket,Apparel,Duluth,12,10,189.00
+KR-1006,Basecamp Tent 2P,Shelter,Asheville,5,6,249.00
+KR-1007,Basecamp Tent 4P,Shelter,Asheville,19,4,329.00
+KR-1008,Glow Headlamp,Lighting,Boulder,30,25,29.00
+KR-1009,Lantern 300,Lighting,Duluth,14,12,39.00
+KR-1010,Trek Poles Pair,Hiking,Asheville,22,15,79.00
+KR-1011,Dry Bag 20L,Packs,Boulder,40,20,24.00
+KR-1012,Daypack 28L,Packs,Duluth,7,10,99.00
+KR-1013,Rain Shell,Apparel,Asheville,18,12,149.00
+KR-1014,Winter Sleeping Bag,Sleep,Boulder,11,8,219.00
+KR-1015,Sleeping Pad Lite,Sleep,Duluth,4,8,89.00
+KR-1016,Water Filter Squeeze,Water,Asheville,26,20,44.00
