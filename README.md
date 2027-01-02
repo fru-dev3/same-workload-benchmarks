@@ -29,6 +29,7 @@ Code, demo data, prompts and answer keys for the tutorials on the [fru.dev + You
 |---|---|---|
 | Apache Hop | [Visual ETL pipeline that catches bad rows](data-engineering/apache-hop/visual-etl-bad-rows/) | Demo data, build steps, SQL checks, answer key |
 | PySpark | [First Spark job in JupyterLab, with the Spark UI](data-engineering/pyspark/first-job-jupyterlab-spark-ui/) | Notebook, data script, answer key |
+| Apache NiFi | [Build your first data flow](data-engineering/nifi/first-data-flow/) | Compose file, data script, finished flow, answer key |
 
 ### Apps and tools
 
