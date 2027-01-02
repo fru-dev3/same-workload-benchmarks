@@ -30,6 +30,7 @@ Code, demo data, prompts and answer keys for the tutorials on the [fru.dev + You
 |---|---|---|
 | Portainer | [Run a first container and a stack from the browser](apps-and-tools/portainer/first-container-and-stack/) | Compose file, scripts, steps |
 | JMeter | [Load test your first API](apps-and-tools/jmeter/first-load-test/) | Demo API, data file, test plan, answer key |
+| Metabase | [A free dashboard on your own data](apps-and-tools/metabase/dashboard-on-your-own-data/) | Compose file, demo data, SQL, answer key |
 
 ### Benchmarks
 
