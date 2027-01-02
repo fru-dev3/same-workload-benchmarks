@@ -1,0 +1,15 @@
+namespace restock
+
+/// Every supplier box holds 12 pieces.
+pub fn boxes(missing: u64) -> u64 {
+    missing / 12
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("restock\n")?
+}
+
+test "24 missing pieces are 2 boxes" {
+    assert boxes(24) == 2
+}
+

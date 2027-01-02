@@ -43,6 +43,7 @@ Code, demo data, prompts and answer keys for the tutorials on the [fru.dev + You
 | Metabase | [A free dashboard on your own data](apps-and-tools/metabase/dashboard-on-your-own-data/) | Compose file, demo data, SQL, answer key |
 | ToolJet | [Build an internal stock app](apps-and-tools/tooljet/internal-stock-app/) | Install scripts, demo data, query code, answer key |
 | Hasura | [Build a GraphQL API on Postgres](apps-and-tools/hasura/graphql-api-on-postgres/) | Compose file, SQL, queries, answer key |
+| Blood | [Build a restock order tool](apps-and-tools/blood/restock-order-tool/) | Every step of the program, data file, answer key |
 
 ### Benchmarks
 

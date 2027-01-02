@@ -1,0 +1,60 @@
+namespace restock
+
+/// Every supplier box holds 12 pieces.
+pub fn boxes(missing: u64) -> u64 {
+    (missing + 11) / 12
+}
+
+pub struct Item { name: str, have: u64, want: u64 }
+
+pub fn Item.missing(i: Item) -> u64 {
+    if i.have >= i.want { 0 } else { i.want - i.have }
+}
+
+pub fn read_item(line: str) -> Item fails { std.Malformed, std.Overflow } {
+    let parts = line.split(",")
+    if parts.len() != 3 { fail std.Malformed { at: 0 } }
+    Item {
+        name: parts[0].trim(),
+        have: std.num.parse_u64(parts[1].trim())?,
+        want: std.num.parse_u64(parts[2].trim())?,
+    }
+}
+
+pub fn order_list(text: str) -> str fails { std.Malformed, std.Overflow } {
+    let out = ""
+    let total: u64 = 0
+    for line in text.lines() {
+        if line.is_empty() { continue }
+        let item = read_item(line)?
+        let n = boxes(item.missing())
+        if n > 0 {
+            out.push("${item.name}: $n\n")
+            total += n
+        }
+    }
+    out.push("Boxes to order: $total\n")
+    out
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("restock\n")?
+}
+
+test "24 missing pieces are 2 boxes" {
+    assert boxes(24) == 2
+}
+
+test "an order is never too small" (seed: u64, mut t: std.Tape) {
+    let missing = t.pick(100)
+    assert boxes(missing) * 12 >= missing
+}
+
+test "extra stock needs no order" {
+    let lantern = Item { name: "Trail Lantern", have: 18, want: 12 }
+    assert lantern.missing() == 0
+}
+
+test "order list" {
+    assert order_list("Camp Stove,4,10\nTrail Lantern,18,12\n")? == "Camp Stove: 1\nBoxes to order: 1\n"
+}
