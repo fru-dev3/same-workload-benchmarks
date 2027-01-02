@@ -1,0 +1,6 @@
+mutation Restock {
+  update_products(where: {sku: {_eq: "KR-103"}}, _set: {stock: 40}) {
+    affected_rows
+    returning { sku stock needs_restock }
+  }
+}

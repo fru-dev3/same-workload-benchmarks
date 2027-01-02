@@ -1,0 +1,11 @@
+query LowStock {
+  products(where: {needs_restock: {_eq: true}}, order_by: {stock: asc}) {
+    sku
+    name
+    stock
+    reorder_level
+    supplier {
+      name
+    }
+  }
+}

@@ -1,0 +1,8 @@
+query InStock {
+  products(order_by: {name: asc}) {
+    sku
+    name
+    price
+    stock
+  }
+}

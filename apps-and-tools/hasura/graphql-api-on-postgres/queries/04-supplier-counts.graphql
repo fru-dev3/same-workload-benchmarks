@@ -1,0 +1,6 @@
+query SupplierCounts {
+  suppliers(order_by: {id: asc}) {
+    name
+    products_aggregate { aggregate { count } }
+  }
+}

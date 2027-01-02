@@ -1,0 +1,3 @@
+query RestockCount {
+  products_aggregate(where: {needs_restock: {_eq: true}}) { aggregate { count } }
+}
